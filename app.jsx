@@ -147,6 +147,7 @@ function ManifestoStrip({ theme, copy }) {
 // ---------- Home projects teaser --------------------------------------------
 function ProjectRow({ p, i, theme, onOpen }) {
   const [hov, setHov] = useState(false);
+  const imgLabel = (p.ph || p.name).toUpperCase();
   return (
     <button onClick={() => onOpen(p.id)} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{ display: "block", width: "100%", textAlign: "left", color: theme.ink, cursor: "pointer",
@@ -166,6 +167,15 @@ function ProjectRow({ p, i, theme, onOpen }) {
           textTransform: "uppercase", color: theme.muted }}>
           <div style={{ color: hov ? theme.accent2 : theme.muted }}>{p.kind}</div>
           <div style={{ marginTop: 4 }}>{p.coord}</div>
+        </div>
+      </div>
+      {/* Expandable image area */}
+      <div style={{ overflow: "hidden", maxHeight: hov ? 320 : 0, opacity: hov ? 1 : 0,
+        transition: "max-height .45s cubic-bezier(.16,1,.3,1), opacity .35s ease",
+        marginTop: hov ? 18 : 0, paddingLeft: 72 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <Placeholder label={imgLabel + " · A"} theme={theme} ratio="16 / 10" />
+          <Placeholder label={imgLabel + " · B"} theme={theme} ratio="16 / 10" />
         </div>
       </div>
     </button>
