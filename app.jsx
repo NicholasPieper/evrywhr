@@ -170,12 +170,11 @@ function ProjectRow({ p, i, theme, onOpen }) {
         </div>
       </div>
       {/* Expandable image area */}
-      <div style={{ overflow: "hidden", maxHeight: hov ? 320 : 0, opacity: hov ? 1 : 0,
-        transition: "max-height .45s cubic-bezier(.16,1,.3,1), opacity .35s ease",
-        marginTop: hov ? 18 : 0, paddingLeft: 72 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <Placeholder label={imgLabel + " · A"} theme={theme} ratio="16 / 10" />
-          <Placeholder label={imgLabel + " · B"} theme={theme} ratio="16 / 10" />
+      <div style={{ overflow: "hidden", maxHeight: hov ? 600 : 0, opacity: hov ? 1 : 0,
+        transition: "max-height .5s cubic-bezier(.16,1,.3,1), opacity .35s ease" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, paddingTop: 18, paddingLeft: 72 }}>
+          <Placeholder label={imgLabel + " · A"} theme={theme} height={220} />
+          <Placeholder label={imgLabel + " · B"} theme={theme} height={220} />
         </div>
       </div>
     </button>
